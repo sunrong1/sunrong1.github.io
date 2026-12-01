@@ -10,18 +10,18 @@ VuePress 2 驱动的个人技术博客。写 AI 工程实践、职场成长、�
 
 ## 📚 这里有什么
 
-172 篇长文。篇数会持续增长，下表是 2026-12 的快照。
+173 篇长文。篇数会持续增长，下表是 2026-12 的快照。
 
 | 分类 | 源目录 | 篇数 | 内容 |
 | --- | --- | --- | --- |
 | **AI 实践** | `src/posts/ai-practice/` | 102 | AI 理论 39 · AI 应用 37 · vibe-coding 1 · 顶层 25 |
 | **学习洞见** | `src/posts/learning/` | 30 | 洞见 27 · 认知 1 · 英语 2 |
-| **职场成长** | `src/posts/career/` | 21 | 心学与 AI 时代 6 · QCC 2 · 成长系列 4 · 技术论文 2 · 其他 7 |
+| **职场成长** | `src/posts/career/` | 22 | 心学与 AI 时代 7 · QCC 2 · 成长系列 4 · 技术论文 2 · 其他 7 |
 | **育儿心得** | `src/posts/parenting/` | 9 | Max STEM 课程与家庭教育（8 篇 + 索引页） |
 | **开发技术** | `src/posts/dev/` | 7 | Java 2 · 算法 1 · 数据库 1 · 远程开发 1 · K8s 1 + 索引页 |
 | **生活** | `src/posts/life/` | 3 | 碎片记录 |
 
-**AI 实践占六成**（102/172），是这个站的主线。其余分类按「工作里真遇到的问题」长出来，不是先立目录再填内容。
+**AI 实践占六成**（102/173），是这个站的主线。其余分类按「工作里真遇到的问题」长出来，不是先立目录再填内容。
 
 除目录分类外，文章还带 `categories` / `tags`，会生成独立聚合页：
 
@@ -33,7 +33,7 @@ VuePress 2 驱动的个人技术博客。写 AI 工程实践、职场成长、�
 | 系列 | 文章 | 说明 |
 | --- | --- | --- |
 | **心学** | [王阳明心学入门：从心即理到致良知](https://sunrong.site/posts/career/wang-yangming-basics.html) | 四句教、三个命题，以及三处最容易记偏的地方 —— 建议先读这篇，再看下面的 AI 时代系列 |
-| | [王阳明心学 × AI 时代系列（3 篇）](https://sunrong.site/posts/career/wang-yangming-ai-era.html) | 驭龙少年 · 双重角色 · 开发者核心竞争力 |
+| | [王阳明心学 × AI 时代系列（4 篇）](https://sunrong.site/posts/career/wang-yangming-ai-era.html) | 驭龙少年 · 双重角色 · 开发者核心竞争力 · AI 拿走了练习之后人剩下什么 |
 | **QCC** | [QCC 基础：小组、角色、程序与工具](https://sunrong.site/posts/career/qcc-basics-mechanism-and-tools.html) | 什么是 QCC、怎么组建、七大工具全景 |
 | | [改进做完为什么还会反弹](https://sunrong.site/posts/career/qcc-practice-improvement-rebound.html) | 怎么用：选题三关 → 真因六法 → 巩固三层 |
 

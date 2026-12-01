@@ -2,7 +2,7 @@
 title: 王阳明心学入门：从心即理到致良知
 icon: book-open
 date: 2026-11-30
-update: 2026-11-30
+update: 2026-12-01
 categories:
   - 职业发展
 tags:
@@ -265,11 +265,12 @@ author: Mr.Sun
 - 董平《王阳明的生活世界——通往圣人之路》—— 2009 年出版
 - 董平《董平讲王阳明心学》（喜马拉雅）
 
-本系列的其他三篇把心学用在了 AI 时代：
+本系列的其他四篇把心学用在了 AI 时代：
 
 - [驭龙少年：AI 时代的致良知之路](./ai-era-dragon-rider-enlightenment.md)
 - [AI 时代的双重角色：超级个体 × 团队领袖](./ai-era-dual-roles.md)
 - [AI 时代开发者的核心能力](./ai-era-developer-core-competency.md)
+- [AI 能生成，但不能负责：AI 拿走了练习之后，人剩下什么](./ai-era-practice-and-responsibility.md)
 
 ---
 
