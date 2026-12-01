@@ -10,23 +10,32 @@ VuePress 2 驱动的个人技术博客。写 AI 工程实践、职场成长、�
 
 ## 📚 这里有什么
 
-167 篇长文。篇数会持续增长，下表是 2026-11 的快照。
+172 篇长文。篇数会持续增长，下表是 2026-12 的快照。
 
 | 分类 | 源目录 | 篇数 | 内容 |
 | --- | --- | --- | --- |
-| **AI 实践** | `src/posts/ai-practice/` | 101 | AI 理论 38 · AI 应用 37 · vibe-coding 1 · 顶层 25 |
+| **AI 实践** | `src/posts/ai-practice/` | 102 | AI 理论 39 · AI 应用 37 · vibe-coding 1 · 顶层 25 |
 | **学习洞见** | `src/posts/learning/` | 30 | 洞见 27 · 认知 1 · 英语 2 |
-| **职场成长** | `src/posts/career/` | 19 | 求职、面试、职业选择；成长系列 3 · 技术论文 2 |
-| **育儿心得** | `src/posts/parenting/` | 8 | Max STEM 课程与家庭教育 |
-| **开发技术** | `src/posts/dev/` | 6 | Java 2 · 算法 1 · 数据库 1 · 远程开发 1 · K8s 1 |
+| **职场成长** | `src/posts/career/` | 21 | 心学与 AI 时代 6 · QCC 2 · 成长系列 4 · 技术论文 2 · 其他 7 |
+| **育儿心得** | `src/posts/parenting/` | 9 | Max STEM 课程与家庭教育（8 篇 + 索引页） |
+| **开发技术** | `src/posts/dev/` | 7 | Java 2 · 算法 1 · 数据库 1 · 远程开发 1 · K8s 1 + 索引页 |
 | **生活** | `src/posts/life/` | 3 | 碎片记录 |
 
-**AI 实践占六成**（101/167），是这个站的主线。其余分类按「工作里真遇到的问题」长出来，不是先立目录再填内容。
+**AI 实践占六成**（102/172），是这个站的主线。其余分类按「工作里真遇到的问题」长出来，不是先立目录再填内容。
 
 除目录分类外，文章还带 `categories` / `tags`，会生成独立聚合页：
 
 - 分类页：`/category/<名称>/`（当前 26 个）
-- 标签页：`/tag/<名称>/`（当前 119）
+- 标签页：`/tag/<名称>/`（当前 117）
+
+### 最近成系列的几篇
+
+| 系列 | 文章 | 说明 |
+| --- | --- | --- |
+| **心学** | [王阳明心学入门：从心即理到致良知](https://sunrong.site/posts/career/wang-yangming-basics.html) | 四句教、三个命题，以及三处最容易记偏的地方 —— 建议先读这篇，再看下面的 AI 时代系列 |
+| | [王阳明心学 × AI 时代系列（3 篇）](https://sunrong.site/posts/career/wang-yangming-ai-era.html) | 驭龙少年 · 双重角色 · 开发者核心竞争力 |
+| **QCC** | [QCC 基础：小组、角色、程序与工具](https://sunrong.site/posts/career/qcc-basics-mechanism-and-tools.html) | 什么是 QCC、怎么组建、七大工具全景 |
+| | [改进做完为什么还会反弹](https://sunrong.site/posts/career/qcc-practice-improvement-rebound.html) | 怎么用：选题三关 → 真因六法 → 巩固三层 |
 
 ---
 
@@ -170,6 +179,20 @@ npm run deploy
 
 **重跑失败的部署会撞上「多产物」。** 部署偶发服务端错误（`Deployment failed, try again later`）时想重跑，注意：`rerun-failed-jobs` 会在**同一个 run 里再上传一份**同名 `github-pages` 产物，`deploy-pages` 发现多份同名产物会直接拒绝（`Multiple artifacts named "github-pages" were unexpectedly found`）。
 修法：重跑前先删掉该 run 里的旧产物 —— `GET /repos/{owner}/{repo}/actions/runs/{run_id}/artifacts` 拿到 id，逐个 `DELETE /repos/{owner}/{repo}/actions/artifacts/{id}`，再 `POST .../runs/{run_id}/rerun-failed-jobs`。⭐ 2026-11-25 实测：不删产物直接重跑必失败，删干净后一次成功。
+
+**构建全绿，部署却报「找不到产物」。** 症状极具迷惑性：`upload-pages-artifact` 明确打了 `Artifact github-pages has been successfully uploaded! Final size is 18549687 bytes`，构建 100% 成功，但 `deploy-pages` 紧接着就挂了：
+
+```
+Fetching artifact metadata for "github-pages" in this workflow run
+Found 0 artifact(s)
+##[error]Fetching artifact metadata failed. Is githubstatus.com reporting issues
+with API requests, Pages, or Actions? Please re-run the deployment at a later time.
+```
+
+真因是 **GitHub 服务端取产物元数据时的 API 抖动** —— 跟代码、产物内容、权限都没关系：产物在上传那一刻是真存在的（上传日志里连 Artifact ID 都有，比如 `Artifact ID is 15022385375`），只是 `deploy-pages` 去读元数据时读了个空。
+⚠️ 事后用 `GET .../runs/{run_id}/artifacts` 查会返回 0 —— 失败的 run 产物会被 GitHub 自动清掉，别据此以为「产物从没传上去」。
+修法：重跑这个 run —— `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun`（返回 201），不用推新 commit；`deploy.yml` 里也有 `workflow_dispatch` 可以手动触发。
+⭐ **和上面「部署超时」是两回事**：那个是 `syncing_files` 慢，要调大 `deploy-pages` 的 `timeout`；这个症状**调 timeout 一点用没有，只能重跑**。日志里那句 `timeout set to the maximum of 600000` 是干扰项，别顺着它查。
 
 **排查 Pages 问题的正确顺序。** ① `GET /pages` 看 `status` → ② `GET /pages/builds` 看最近几次构建 → ③ 找 `pages build and deployment` 这个内部 workflow 的 run 拿日志 → ④ 再考虑改配置。⭐ 别一上来就改代码重推，重推只会多排一个构建。
 
