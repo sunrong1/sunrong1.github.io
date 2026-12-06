@@ -28,12 +28,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0  # 获取所有历史记录
 
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Setup Node.js
         uses: actions/setup-node@v5
@@ -64,7 +64,9 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          # ⭐ 站点产物 129MB / 1481 文件(其中 463 个标签聚合页占 84MB),
+          # ⭐ 站点产物较大(压缩后约 19.6MB / 1400+ 文件),
           # Pages 的 syncing_files 阶段可能超过默认 600 秒而被中止,
           # 导致 status=errored + "Page build failed."(构建本身是成功的)
-          timeout: 3600000
+          # ⚠️ 2026-12-06 修正:deploy-pages 的 timeout 硬上限就是 600000ms(10 分钟),
+          # 原来写 3600000 会被 GitHub 静默降级并打印 warning,这里改成实际生效值。
+          timeout: 600000
