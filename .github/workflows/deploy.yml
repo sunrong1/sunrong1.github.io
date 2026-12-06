@@ -62,7 +62,7 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
         with:
           # ⭐ 站点产物较大(压缩后约 19.6MB / 1400+ 文件),
           # Pages 的 syncing_files 阶段可能超过默认 600 秒而被中止,
