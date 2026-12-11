@@ -16,6 +16,8 @@ author: Mr.Sun
 public-safe: true
 ---
 
+![熵从无序到有序：混沌粒子汇聚成有序晶格](/images/entropy-governance-egp.jpg)
+
 # 个人 Agent 系统的熵治理：一份外部方案的三轮核验与三期落地
 
 我的个人 Agent 运行系统（PAOS）跑了几个多月后，出现了一类很安静的问题：**没有东西在坏，但系统在变乱**。
